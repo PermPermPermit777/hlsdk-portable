@@ -70,11 +70,9 @@ jobs:
             -DAZ_NO_STRIP=OFF \
             ..
           cmake --build . -j$(nproc)
-      - run: find . -name "*.so"
       - name: uploading artifact ${{ matrix.arch.name }}
         if: success()
         uses: actions/upload-artifact@main
         with:
           name: android-${{ matrix.arch.abi }}-artifacts
-          path: build/*.so
-            
+          path: build-${{ matrix.arch.abi }}/${{ matrix.arch.abi }}/*.so
