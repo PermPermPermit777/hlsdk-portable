@@ -70,6 +70,7 @@ jobs:
             -DAZ_NO_STRIP=OFF \
             ..
           cmake --build . -j$(nproc)
+      - run: find . -name "*.so"
       - name: uploading artifact ${{ matrix.arch.name }}
         if: success()
         uses: actions/upload-artifact@main
