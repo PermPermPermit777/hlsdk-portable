@@ -75,4 +75,4 @@ jobs:
         uses: actions/upload-artifact@main
         with:
           name: android-${{ matrix.arch.abi }}-artifacts
-          path: build-${{ matrix.arch.abi }}/${{ matrix.arch.abi }}/*.so
+          path: ./build-${{ matrix.arch.abi }}/${{ matrix.arch.abi }}/*.so
