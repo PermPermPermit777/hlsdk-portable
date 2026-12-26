@@ -59,7 +59,7 @@ jobs:
         run: |
           mkdir -p build-${{ matrix.arch.abi }}
           cd build-${{ matrix.arch.abi }}
-          cmake -S . -B build -G "Ninja" \
+          cmake -S . -G "Ninja" \
             -DCMAKE_TOOLCHAIN_FILE=$PATH_NDK/build/cmake/android.toolchain.cmake \
             -DANDROID_ABI=${{ matrix.arch.android_abi }} \
             -DCMAKE_C_COMPILER_LAUNCHER=ccache \
@@ -67,7 +67,7 @@ jobs:
             -DANDROID_PLATFORM=android-21 \
             -DCMAKE_BUILD_TYPE=Release \
             -DPOLLY=ON \
-            -DAZ_NO_STRIP=ON \
+            -DAZ_NO_STRIP=OFF \
             ..
           cmake --build . -j$(nproc)
       - name: uploading artifact ${{ matrix.arch.name }}
