@@ -53,13 +53,13 @@ jobs:
           restore-keys: |
             lib-ccache-${{ github.ref_name }}
             lib-ccache-
-      - name: Configuration CMake For Android
+      - name: Configuration CMake For Android and build
         env:
           PATH_NDK: ${{ steps.setup-ndk.outputs.ndk-path }}
         run: |
           mkdir -p build-${{ matrix.arch.abi }}
           cd build-${{ matrix.arch.abi }}
-          cmake -S . -G "Ninja" \
+          cmake -S . -B build -G "Ninja" \
             -DCMAKE_TOOLCHAIN_FILE=$PATH_NDK/build/cmake/android.toolchain.cmake \
             -DANDROID_ABI=${{ matrix.arch.android_abi }} \
             -DCMAKE_C_COMPILER_LAUNCHER=ccache \
@@ -69,18 +69,11 @@ jobs:
             -DPOLLY=ON \
             -DAZ_NO_STRIP=ON \
             ..
-
-      - name: Compiled-gamelibs-${{ matrix.arch.name }}
-        run: |
-          cd build-${{ matrix.arch.abi }}
           cmake --build . -j$(nproc)
-
       - name: uploading artifact ${{ matrix.arch.name }}
         if: success()
         uses: actions/upload-artifact@main
         with:
           name: android-${{ matrix.arch.abi }}-artifacts
-          path: |
-            build-${{ matrix.arch.abi }}/cl_dll/*.so
-            build-${{ matrix.arch.abi }}/dlls/*.so
+          path: build/*.so
             
