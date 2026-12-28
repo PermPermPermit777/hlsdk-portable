@@ -24,7 +24,7 @@ jobs:
       id: sync
       uses: aormsby/Fork-Sync-With-Upstream-action@main
       with:
-        target_sync_branch: az
+        target_sync_branch: ${{ github.ref_name }}
         # REQUIRED 'target_repo_token' exactly like this!
         target_repo_token: ${{ secrets.GITHUB_TOKEN }}
         upstream_sync_branch: master
