@@ -9,10 +9,10 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Merge master into az
+      - name: Merge master into invasion-new
         uses: devmasx/merge-branch@master
         with:
           type: now
-          target_branch: az
-          message: merge master into az
+          target_branch: invasion-new
+          message: merge master into invasion-new
           github_token: ${{ secrets.GITHUB_TOKEN }}
