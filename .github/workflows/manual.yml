@@ -68,12 +68,7 @@ jobs:
             -DCMAKE_BUILD_TYPE=Release \
             -DPOLLY=ON \
             ..
-
-      - name: Compiled-gamelibs-${{ matrix.arch.name }}
-        run: |
-          cd build-${{ matrix.arch.abi }}
           cmake --build . -j$(nproc)
-
       - name: uploading artifact ${{ matrix.arch.name }}
         if: success()
         uses: actions/upload-artifact@main
@@ -81,5 +76,4 @@ jobs:
           name: android-${{ matrix.arch.abi }}-artifacts
           path: |
             build-${{ matrix.arch.abi }}/cl_dll/*.so
-            build-${{ matrix.arch.abi }}/dlls/*.so
-            
+            build-${{ matrix.arch.abi }}/dlls/*.so      
