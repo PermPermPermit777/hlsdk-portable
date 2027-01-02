@@ -71,7 +71,7 @@ public:
 	void Killed(entvars_t* pevAttacker, int iGib);
 	void FireGun(void);
 	void Melee(void);
-	void CallForBackup(char* szClassname, float flDist, EHANDLE hEnemy, Vector& vecLocation);
+	void CallForBackup(const char* szClassname, float flDist, EHANDLE hEnemy, Vector& vecLocation);
 
 	BOOL CheckRangeAttack1(float flDot, float flDist);
 	BOOL CheckMeleeAttack1(float flDot, float flDist);
