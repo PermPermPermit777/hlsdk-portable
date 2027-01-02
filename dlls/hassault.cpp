@@ -478,7 +478,7 @@ void CHAssault::Melee()
 	}
 }
 
-void CHAssault::CallForBackup(char* szClassname, float flDist, EHANDLE hEnemy, Vector& vecLocation)
+void CHAssault::CallForBackup(const char* szClassname, float flDist, EHANDLE hEnemy, Vector& vecLocation)
 {
 	//ALERT( at_console, "help\n" );
 
