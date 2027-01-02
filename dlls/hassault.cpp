@@ -629,7 +629,7 @@ Schedule_t* CHAssault::GetSchedule(void)
 		if (HasConditions(bits_COND_LIGHT_DAMAGE) && !HasMemory(bits_MEMORY_FLINCHED))
 			return GetScheduleOfType(SCHED_ASSAULT_FLINCH);
 
-		if ((!HasConditions(bits_COND_SEE_ENEMY)) || (HasConditions(bits_COND_ENEMY_OCCLUDED)))
+		if ((HasConditions(!bits_COND_SEE_ENEMY)) || (HasConditions(bits_COND_ENEMY_OCCLUDED)))
 			return GetScheduleOfType(SCHED_ASSAULT_SPINDOWN);
 
 		if (HasConditions(bits_COND_CAN_MELEE_ATTACK1))
