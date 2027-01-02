@@ -343,7 +343,7 @@ void CHAssault::SetYawSpeed(void)
 //=========================================================
 void CHAssault::AlertSound()
 {
-	if (m_hEnemy != NULL)
+	if (m_hEnemy != 0)
 	{
 		if (!bAlerted)
 			EMIT_SOUND_DYN(ENT(pev), CHAN_VOICE, "hassault/hw_alert.wav", 1, ATTN_NORM, 0, 100);
@@ -629,7 +629,7 @@ Schedule_t* CHAssault::GetSchedule(void)
 		if (HasConditions(bits_COND_LIGHT_DAMAGE) && !HasMemory(bits_MEMORY_FLINCHED))
 			return GetScheduleOfType(SCHED_ASSAULT_FLINCH);
 
-		if ((HasConditions(!bits_COND_SEE_ENEMY)) || (HasConditions(bits_COND_ENEMY_OCCLUDED)))
+		if ((!HasConditions(bits_COND_SEE_ENEMY)) || (HasConditions(bits_COND_ENEMY_OCCLUDED)))
 			return GetScheduleOfType(SCHED_ASSAULT_SPINDOWN);
 
 		if (HasConditions(bits_COND_CAN_MELEE_ATTACK1))
