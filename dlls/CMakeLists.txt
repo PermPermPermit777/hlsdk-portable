@@ -88,6 +88,7 @@ set (SVDLL_SOURCES
 	h_export.cpp
 	handgrenade.cpp
 	hassassin.cpp
+	hassault.cpp
 	headcrab.cpp
 	healthkit.cpp
 	hgrunt.cpp
